@@ -1,0 +1,185 @@
+/* Base: variáveis (cores), reset, botões, formulários, placeholders de imagem */
+/* CheGo! web - estilo compartilhado */
+
+/* === Variáveis de cor === */
+:root {
+  --or: #ff7a1a;
+  --ord: #e2650c;
+  --gr: #1f5a47;
+  --grd: #143f31;
+  --mint: #7fe0b0;
+  --ink: #1d2623;
+  --mut: #6b7772;
+  --bg: #f7f5f0;
+  --bd: #e6e2d9;
+}
+
+/* === Reset === */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.4;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+input[type=radio],
+input[type=checkbox] {
+  accent-color: var(--or);
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -.02em;
+  line-height: 1.15;
+}
+
+/* === Logo e utilitários === */
+.logo {
+  font-weight: 900;
+  font-size: 28px;
+  letter-spacing: -.05em;
+}
+
+.logo i {
+  color: var(--or);
+  font-style: normal;
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--bd);
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.mut {
+  color: var(--mut);
+  font-size: 14px;
+}
+
+.or {
+  color: var(--or);
+}
+
+.stack>*+* {
+  margin-top: 16px;
+}
+
+/* === Botões === */
+.btn {
+  display: inline-block;
+  background: var(--or);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  padding: 13px 24px;
+  border-radius: 12px;
+  border: 0;
+  cursor: pointer;
+  text-align: center;
+}
+
+.btn:hover {
+  background: var(--ord);
+}
+
+.btn.full {
+  display: block;
+  width: 100%;
+}
+
+.btn.g {
+  background: var(--gr);
+}
+
+.btn.o {
+  background: #fff;
+  color: var(--or);
+  border: 2px solid var(--or);
+}
+
+/* === Foco (acessibilidade) === */
+a:focus-visible,
+label:focus-within,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #ffc89a;
+  outline-offset: 2px;
+}
+
+/* === Campos de formulário === */
+input[type=text],
+input[type=email],
+input[type=tel],
+input[type=password],
+select {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  font: inherit;
+  margin-bottom: 12px;
+  background: #fff;
+}
+
+/* === Radios/checkboxes escondidos (base dos truques com :has) === */
+.rd {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* === Imagens e placeholders === */
+.ph {
+  display: grid;
+  place-items: center;
+  font-size: 60px;
+  height: 150px;
+  background: linear-gradient(135deg, #ffd7a8, #ff9d4d);
+}
+
+.ph.gn {
+  background: linear-gradient(135deg, #bff0d6, #4fb98a);
+}
+
+.ph.rd2 {
+  background: linear-gradient(135deg, #ffc2b0, #ee6a4a);
+}
+
+.ph.sm {
+  height: 76px;
+  width: 76px;
+  font-size: 34px;
+  border-radius: 14px;
+  flex: none;
+}
+
+/* === Chips === */
+.chip {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 99px;
+  border: 1px solid var(--bd);
+  background: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}

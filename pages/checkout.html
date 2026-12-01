@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>CheGo! - Finalizar pedido</title>
+
+    <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/checkout.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+    <!-- Cabeçalho -->
+    <header class="top">
+
+        <a class="logo" href="home.html">CheGo<i>!</i></a>
+
+        <div class="addr">
+            <b>ENTREGAR EM</b>
+            <span id="endereco-cabecalho">Seu endereço</span>
+        </div>
+
+        <span class="srch">🔍 Buscar pratos, restaurantes...</span>
+
+        <span class="sp"></span>
+
+        <nav>
+            <a class="on" href="home.html">Início</a>
+            <a href="home.html">Explorar</a>
+            <a href="acompanhar.html">Pedidos</a>
+            <a href="minha-conta.html">Perfil</a>
+        </nav>
+
+        <a class="bag" href="checkout.html">
+            🛍️<i id="contador-sacola">0</i>
+        </a>
+
+        <span class="av" id="avatar-cliente">C</span>
+
+    </header>
+
+    <main class="wrap">
+
+        <h1 style="margin-bottom:18px">Finalizar pedido</h1>
+
+        <div class="co">
+
+            <div class="stack">
+
+                <!-- Endereço -->
+                <section class="card">
+
+                    <h3>📍 Entrega em casa</h3>
+
+                    <p id="endereco-entrega">Endereço não informado</p>
+
+                    <p class="mut">
+                        Confira seu endereço antes de finalizar o pedido.
+                    </p>
+
+                </section>
+
+                <!-- Itens do pedido -->
+                <section class="card">
+
+                    <h3 id="titulo-itens">Itens do pedido</h3>
+
+                    <div id="lista-carrinho"></div>
+
+                    <p style="margin-top:10px">
+                        <a class="or" href="home.html">
+                            <b>+ Adicionar mais itens</b>
+                        </a>
+                    </p>
+
+                </section>
+
+                <!-- Dividir conta -->
+                <section class="card">
+
+                    <h3>👥 Dividir a conta</h3>
+
+                    <p class="mut" style="margin-bottom:10px">
+                        Em quantas pessoas? (até 6)
+                    </p>
+
+                    <div class="n6s">
+
+                        <input class="rd" type="radio" name="n" id="n-1">
+                        <input class="rd" type="radio" name="n" id="n-2">
+                        <input class="rd" type="radio" name="n" id="n-3" checked>
+                        <input class="rd" type="radio" name="n" id="n-4">
+                        <input class="rd" type="radio" name="n" id="n-5">
+                        <input class="rd" type="radio" name="n" id="n-6">
+
+                        <label class="chip" for="n-1">1 (sem dividir)</label>
+                        <label class="chip" for="n-2">2</label>
+                        <label class="chip" for="n-3">3</label>
+                        <label class="chip" for="n-4">4</label>
+                        <label class="chip" for="n-5">5</label>
+                        <label class="chip" for="n-6">6</label>
+
+                    </div>
+
+                    <div class="ppl" id="valores-divisao">
+
+                        <div class="p1">
+                            Você
+                            <b id="valor-sua-parte">R$ 0,00</b>
+                        </div>
+
+                        <div class="p2">
+                            Amigo 1
+                            <b>R$ 0,00</b>
+                        </div>
+
+                        <div class="p3">
+                            Amigo 2
+                            <b>R$ 0,00</b>
+                        </div>
+
+                        <div class="p4">
+                            Amigo 3
+                            <b>R$ 0,00</b>
+                        </div>
+
+                        <div class="p5">
+                            Amigo 4
+                            <b>R$ 0,00</b>
+                        </div>
+
+                        <div class="p6">
+                            Amigo 5
+                            <b>R$ 0,00</b>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- Resumo financeiro -->
+            <aside class="card sum">
+
+                <h3>Resumo do pedido</h3>
+
+                <div class="r2">
+                    <span>Subtotal dos produtos</span>
+                    <span id="subtotal">R$ 0,00</span>
+                </div>
+
+                <div class="r2 tl">
+                    <span>Total do pedido</span>
+                    <b id="total">R$ 0,00</b>
+                </div>
+
+                <div class="r2 gn2">
+                    <span>Sua parte</span>
+                    <span id="sua-parte">R$ 0,00</span>
+                </div>
+
+                <p class="mut" style="margin:10px 0 14px">
+                    Confira os itens e confirme seu pedido.
+                </p>
+
+                <button
+                    class="btn full"
+                    id="btn-confirmar-pedido"
+                    type="button">
+
+                    Confirmar pedido
+
+                </button>
+
+                <p class="mut" id="mensagem-checkout" style="margin-top:10px"></p>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <script src="../js/checkout.js"></script>
+
+</body>
+</html>

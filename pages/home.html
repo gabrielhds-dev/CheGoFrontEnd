@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>CheGo! - Início</title>
+
+    <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+    <link rel="manifest" href="../assets/icons/site.webmanifest">
+
+    <meta name="theme-color" content="#1f5a47">
+
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+</head>
+
+<body>
+
+    <!-- Tela: Home -->
+
+    <!-- Barra superior -->
+
+    <header class="top">
+
+        <a class="logo" href="home.html">CheGo<i>!</i></a>
+
+        <!-- Endereço do cliente conectado -->
+
+        <div class="addr" id="endereco-cliente">
+            <b>ENTREGAR EM</b>
+            Carregando endereço...
+        </div>
+
+        <span class="srch">
+            🔍 Buscar pratos, restaurantes...
+        </span>
+
+        <span class="sp"></span>
+
+        <nav>
+            <a class="on" href="home.html">Início</a>
+            <a href="home.html">Explorar</a>
+            <a href="acompanhar.html">Pedidos</a>
+            <a href="minha-conta.html">Perfil</a>
+        </nav>
+
+        <a class="bag" href="checkout.html">🛍️<i>3</i></a>
+
+        <!-- Inicial do nome do cliente -->
+
+        <span class="av" id="avatar-cliente">?</span>
+
+    </header>
+
+
+    <main class="wrap">
+
+        <!-- Banner de destaque -->
+
+        <section class="ban">
+
+            <div>
+
+                <h2>Almoço rápido em<br>até 25 min</h2>
+
+                <p>Comida quente na mesa antes das 13h.</p>
+
+                <span class="cp">CHEGO15</span>
+
+                <a class="btn" href="restaurante.html">Aproveitar</a>
+
+            </div>
+
+            <a href="egg.html" class="mascote-link">
+             <img class="em" src="../assets/img/mascote.png" alt="Mascote CheGo">
+            </a>
+
+        </section>
+
+
+        <!-- Categorias populares -->
+
+        <div class="sec">
+            <h2>Categorias populares</h2>
+        </div>
+
+
+        <!-- Filtros de categoria -->
+
+        <div class="chips">
+
+            <input class="rd" type="radio" name="f" id="f0" checked>
+            <input class="rd" type="radio" name="f" id="f1">
+            <input class="rd" type="radio" name="f" id="f2">
+            <input class="rd" type="radio" name="f" id="f3">
+            <input class="rd" type="radio" name="f" id="f4">
+
+            <label class="chip" for="f0">Todos</label>
+            <label class="chip" for="f1">🍔 Burgers</label>
+            <label class="chip" for="f2">🍕 Pizza</label>
+            <label class="chip" for="f3">🥗 Saudável</label>
+            <label class="chip" for="f4">🍣 Japonesa</label>
+
+        </div>
+
+
+        <!-- Lista de restaurantes -->
+
+        <div class="sec">
+
+            <h2>Restaurantes em alta</h2>
+
+            <a href="#">Ver todos</a>
+
+        </div>
+
+
+        <!-- Restaurantes carregados pela API -->
+
+        <div class="grid" id="lista-restaurantes">
+
+            <p id="mensagem-restaurantes">
+                Carregando restaurantes...
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <!-- JavaScript dos restaurantes -->
+
+    <script src="../js/restaurantes.js"></script>
+
+    <!-- JavaScript da sessão do cliente -->
+
+    <script src="../js/sessao.js"></script>
+
+</body>
+
+</html>

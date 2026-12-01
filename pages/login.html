@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>CheGo! - Entrar</title>
+
+    <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+    <link rel="manifest" href="../assets/icons/site.webmanifest">
+
+    <meta name="theme-color" content="#1f5a47">
+
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+</head>
+
+<body>
+
+    <!-- Tela: Login e cadastro -->
+
+    <main class="auth">
+
+        <!-- Painel lateral com o mascote -->
+
+        <section class="L">
+            <div>
+
+                <img class="mascote" src="../assets/img/mascote.png" alt="Mascote CheGo">
+
+                <h2>Que bom ter você de volta!</h2>
+
+                <p>
+                    Acesse sua conta para pedir seus pratos favoritos
+                    e aproveitar seus cupons salvos.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- Formulários -->
+
+        <section class="R">
+            <div>
+
+                <a class="logo" href="../index.html">CheGo<i>!</i></a>
+
+                <!-- Abas de login e cadastro -->
+
+                <div class="tabs">
+                    <a class="on" href="#">Entrar</a>
+                    <a href="#cad">Cadastrar</a>
+                </div>
+
+                <!-- FORMULÁRIO DE LOGIN -->
+
+                <form id="ent">
+
+                    <input
+                        type="text"
+                        placeholder="E-mail ou telefone"
+                    >
+
+                    <input
+                        type="password"
+                        placeholder="Senha de acesso"
+                    >
+
+                   
+
+                       
+
+                    </label>
+
+                    <button type="submit" class="btn full">
+                        Entrar na CheGo!
+                    </button>
+
+                    
+
+                    
+
+                </form>
+
+                <!-- FORMULÁRIO DE CADASTRO -->
+
+                <form id="cad">
+
+                    
+
+                  
+
+                    <!-- Nome -->
+
+                    <input
+                        type="text"
+                        id="cad-nome"
+                        placeholder="Nome completo"
+                        autocomplete="name"
+                        required
+                    >
+
+                    <!-- E-mail -->
+
+                    <input
+                        type="email"
+                        id="cad-email"
+                        placeholder="E-mail"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <!-- Endereço -->
+
+                    <input
+                        type="text"
+                        id="cad-endereco"
+                        placeholder="Endereço de entrega"
+                        autocomplete="street-address"
+                        required
+                    >
+
+                    <!-- Senha -->
+
+                    <input
+                        type="password"
+                        id="cad-senha"
+                        placeholder="Criar senha"
+                        autocomplete="new-password"
+                        minlength="6"
+                        required
+                    >
+
+                    <!-- Mensagens do cadastro -->
+
+                    <p
+                        id="cad-mensagem"
+                        class="mut"
+                        aria-live="polite"
+                    ></p>
+
+                    <!-- Botão -->
+
+                    <button type="submit" class="btn full">
+                        Criar minha conta
+                    </button>
+
+                </form>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JavaScript do cadastro -->
+
+    <script src="../js/cadastro.js"></script>
+    <script src="../js/login.js"></script>
+
+</body>
+
+</html>

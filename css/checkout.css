@@ -1,0 +1,351 @@
+
+/* Tela: checkout e divisão da conta */
+/* checkout */
+
+/* === Checkout: duas colunas === */
+.co {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.co h3 {
+  margin-bottom: 12px;
+}
+
+/* === Itens do pedido === */
+.line {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--bd);
+}
+
+.line:last-child {
+  border: 0;
+}
+
+.line .gr {
+  flex: 1;
+}
+
+/* === Divisão da conta === */
+.n6s {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.n6s label {
+  cursor: pointer;
+}
+
+.n6s:has(#n-1:checked) label[for=n-1],
+.n6s:has(#n-2:checked) label[for=n-2],
+.n6s:has(#n-3:checked) label[for=n-3],
+.n6s:has(#n-4:checked) label[for=n-4],
+.n6s:has(#n-5:checked) label[for=n-5],
+.n6s:has(#n-6:checked) label[for=n-6] {
+  background: var(--or);
+  color: #fff;
+  border-color: var(--or);
+}
+
+/* === Participantes === */
+.ppl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.ppl div {
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 14px;
+}
+
+.ppl b {
+  display: block;
+  font-size: 16px;
+  color: var(--ord);
+}
+
+/* === Resumo financeiro === */
+.sum {
+  position: sticky;
+  top: 78px;
+}
+
+.sum .r2 {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+}
+
+.sum .tl {
+  border-top: 2px dashed var(--bd);
+  margin-top: 8px;
+  padding-top: 12px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.sum .tl b {
+  color: var(--or);
+}
+
+.gn2 {
+  color: var(--gr);
+  font-weight: 700;
+}
+
+/* === Imagem quadrada dos produtos === */
+#lista-carrinho .line .ph {
+  width: 110px;
+  height: 110px;
+  flex: 0 0 110px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+#lista-carrinho .line .ph img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* === Botões de quantidade === */
+#lista-carrinho .quantidade {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+#lista-carrinho .quantidade span {
+  font-weight: 700;
+  min-width: 16px;
+  text-align: center;
+}
+
+#lista-carrinho .quantidade button {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--bd);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--gr);
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+#lista-carrinho .quantidade button:hover {
+  background: var(--or);
+  border-color: var(--or);
+  color: #fff;
+}
+
+/* === Botão remover === */
+#lista-carrinho .remover {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 5px 10px;
+  border: 1px solid #f0d4d1;
+  border-radius: 8px;
+  background: #fff;
+  color: #c0392b;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s;
+}
+
+#lista-carrinho .remover:hover {
+  background: #c0392b;
+  border-color: #c0392b;
+  color: #fff;
+}
+
+/* === Botão de confirmação === */
+#btn-confirmar-pedido:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+/* === Responsividade === */
+@media (max-width: 850px) {
+  .co {
+    grid-template-columns: 1fr;
+  }
+
+  .sum {
+    position: static;
+  }
+}
+
+@media (max-width: 480px) {
+  .ppl {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #lista-carrinho .line .ph {
+    width: 85px;
+    height: 85px;
+    flex-basis: 85px;
+  }
+}
+
+
+/* ==========================================
+   GERENCIAMENTO DE PEDIDOS
+========================================== */
+
+/* Botões de ações dos detalhes */
+.acoes-detalhes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.acoes-detalhes button {
+    min-height: 42px;
+}
+
+/* Botão de excluir */
+.acoes-detalhes button:nth-child(2),
+.pedido-acoes button:last-child {
+    background: #c0392b;
+}
+
+.acoes-detalhes button:nth-child(2):hover,
+.pedido-acoes button:last-child:hover {
+    background: #a93226;
+}
+
+/* Editor */
+#editor-pedido {
+    margin-top: 22px;
+}
+
+#editor-pedido[hidden] {
+    display: none;
+}
+
+#editor-pedido h3 {
+    margin-top: 0;
+}
+
+#lista-edicao-pedido {
+    margin-top: 18px;
+}
+
+/* Produtos durante a edição */
+#lista-edicao-pedido .produto-pedido {
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#lista-edicao-pedido .produto-pedido > span {
+    flex: 1;
+    min-width: 150px;
+}
+
+#lista-edicao-pedido .produto-pedido > div {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+#lista-edicao-pedido button {
+    border: 1px solid var(--bd);
+    border-radius: 8px;
+    background: #fff;
+    padding: 8px 12px;
+    color: var(--ink);
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+#lista-edicao-pedido button:hover {
+    background: var(--gr);
+    color: #fff;
+    border-color: var(--gr);
+}
+
+/* Campo para adicionar produtos */
+.campo-adicionar-produto {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.campo-adicionar-produto label {
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.campo-adicionar-produto select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--bd);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+}
+
+/* Total atualizado */
+#novo-total-pedido {
+    color: var(--ord);
+}
+
+/* Mensagens do editor */
+#mensagem-edicao {
+    margin-top: 12px;
+    color: var(--mut);
+}
+
+/* Botões desabilitados */
+#btn-salvar-edicao:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+
+    .acoes-detalhes {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .acoes-detalhes button {
+        width: 100%;
+    }
+
+    #lista-edicao-pedido .produto-pedido {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #lista-edicao-pedido .produto-pedido > div {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+}

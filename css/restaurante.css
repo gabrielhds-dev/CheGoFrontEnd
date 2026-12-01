@@ -1,0 +1,135 @@
+/* Tela: restaurante e cardápio */
+/* restaurante */
+
+/* === Cabeçalho do restaurante === */
+.rh {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  background: var(--grd);
+  color: #fff;
+  border-radius: 22px;
+  padding: 28px 34px;
+}
+
+.rh .em {
+  margin-left: auto;
+  font-size: 90px;
+}
+
+.rh h1 {
+  font-size: 34px;
+}
+
+.rh p {
+  opacity: .9;
+}
+
+/* === Oferta do restaurante === */
+.off {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: #fff1e4;
+  color: var(--ord);
+  font-weight: 600;
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin: 16px 0;
+}
+
+/* === Abas do cardápio === */
+.tbs {
+  display: flex;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.tbs label {
+  cursor: pointer;
+}
+
+.tbs:has(#m1:checked) label[for=m1],
+.tbs:has(#m2:checked) label[for=m2],
+.tbs:has(#m3:checked) label[for=m3] {
+  background: var(--gr);
+  color: #fff;
+  border-color: var(--gr);
+}
+
+/* === Grupos do cardápio === */
+.g1,
+.g2,
+.g3 {
+  display: none;
+}
+
+body:has(#m1:checked) .g1,
+body:has(#m2:checked) .g2,
+body:has(#m3:checked) .g3 {
+  display: grid;
+}
+
+/* === Itens do cardápio === */
+.menu {
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.it {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.it .gr {
+  flex: 1;
+}
+
+.it .old {
+  text-decoration: line-through;
+  color: var(--mut);
+  font-size: 13px;
+  margin-left: 6px;
+}
+
+/* === Botão adicionar === */
+.add {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--or);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  cursor: pointer;
+  flex: none;
+}
+
+.it:has(input:checked) .add {
+  background: var(--gr);
+}
+
+.it:has(input:checked) .add::before {
+  content: "✓";
+  font-size: 18px;
+}
+
+.it:has(input:checked) .add span {
+  display: none;
+}
+
+/* === Barra da sacola === */
+.sacola {
+  position: sticky;
+  bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--grd);
+  color: #fff;
+  border-radius: 18px;
+  padding: 14px 20px;
+  margin-top: 22px;
+}

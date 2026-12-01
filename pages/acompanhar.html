@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>CheGo! - Meus pedidos</title>
+
+    <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+    <link rel="manifest" href="../assets/icons/site.webmanifest">
+
+    <meta name="theme-color" content="#1f5a47">
+
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/acompanhar.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+    <!-- Cabeçalho -->
+    <header class="top">
+
+        <a class="logo" href="home.html">CheGo<i>!</i></a>
+
+        <div class="addr">
+            <b>ENTREGAR EM</b>
+            <span id="endereco-cliente">Carregando endereço...</span>
+        </div>
+
+        <span class="srch">🔍 Buscar pratos, restaurantes...</span>
+
+        <span class="sp"></span>
+
+        <nav>
+            <a href="home.html">Início</a>
+            <a href="home.html">Explorar</a>
+            <a class="on" href="acompanhar.html">Pedidos</a>
+            <a href="minha-conta.html">Perfil</a>
+        </nav>
+
+        <a class="bag" href="checkout.html">🛍️</a>
+
+        <span class="av" id="avatar-cliente">?</span>
+
+    </header>
+
+
+    <!-- Conteúdo principal -->
+    <main class="wrap">
+
+        <section class="pedidos-header">
+
+            <div>
+                <span class="mut">ACOMPANHAMENTO</span>
+                <h1>Meus pedidos</h1>
+                <p>Acompanhe seus pedidos e confira os detalhes da entrega.</p>
+            </div>
+
+        </section>
+
+
+        <!-- Mensagem de carregamento ou erro -->
+        <div id="mensagem-pedidos" class="mensagem-pedidos">
+            Carregando seus pedidos...
+        </div>
+
+
+        <!-- Lista de pedidos -->
+        <section id="lista-pedidos" class="lista-pedidos">
+
+            <!-- Os pedidos serão inseridos pelo JavaScript -->
+
+        </section>
+
+
+        <!-- Detalhes do pedido selecionado -->
+        <section id="detalhes-pedido" class="detalhes-pedido" hidden>
+
+            <div class="detalhes-header">
+
+                <div>
+                    <span class="mut">DETALHES DO PEDIDO</span>
+                    <h2 id="detalhe-numero">Pedido #0</h2>
+                </div>
+
+                <button id="btn-voltar-pedidos" class="btn-voltar" type="button">
+                    Voltar aos pedidos
+                </button>
+
+            </div>
+
+
+            <!-- Status -->
+            <div class="card status-card">
+
+                <span class="mut">STATUS DO PEDIDO</span>
+
+                <h3 id="detalhe-status">Recebido</h3>
+
+                <p id="detalhe-status-descricao">
+                    Seu pedido foi recebido com sucesso.
+                </p>
+
+            </div>
+
+
+            <div class="detalhes-grid">
+
+                <!-- Produtos e informações -->
+                <div class="card">
+
+                    <h3>Resumo do pedido</h3>
+
+                    <div class="informacao-linha">
+                        <span>Número do pedido</span>
+                        <strong id="detalhe-id">-</strong>
+                    </div>
+
+                    <div class="informacao-linha">
+                        <span>Data do pedido</span>
+                        <strong id="detalhe-data">-</strong>
+                    </div>
+
+                    <div class="informacao-linha">
+                        <span>Restaurante</span>
+                        <strong id="detalhe-restaurante">-</strong>
+                    </div>
+
+                    <div id="detalhe-produtos" class="detalhe-produtos">
+                        <!-- Produtos inseridos pelo JavaScript -->
+                    </div>
+
+                    <div class="total-pedido">
+                        <span>Total do pedido</span>
+                        <strong id="detalhe-total">R$ 0,00</strong>
+                    </div>
+
+                </div>
+
+
+                <!-- Entrega -->
+                <div class="card">
+
+                    <h3>Detalhes da entrega</h3>
+
+                    <div class="entrega-info">
+
+                        <span class="entrega-icone">👤</span>
+
+                        <div>
+                            <span class="mut">Recebedor</span>
+                            <strong id="entrega-nome">-</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="entrega-info">
+
+                        <span class="entrega-icone">📍</span>
+
+                        <div>
+                            <span class="mut">Endereço de entrega</span>
+                            <strong id="entrega-endereco">-</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="entrega-info">
+
+                        <span class="entrega-icone">🚚</span>
+
+                        <div>
+                            <span class="mut">Situação da entrega</span>
+                            <strong id="entrega-status">-</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <div class="voltar-inicio">
+            <a class="btn g" href="home.html">Voltar ao início</a>
+        </div>
+
+    </main>
+
+    <script src="../js/acompanhar.js"></script>
+
+</body>
+</html>

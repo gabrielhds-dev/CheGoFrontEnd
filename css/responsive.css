@@ -1,0 +1,40 @@
+/* Ajustes para telas pequenas (carregar por último) */
+
+/* === Telas pequenas === */
+@media (max-width: 860px) {
+  .auth,
+  .co {
+    grid-template-columns: 1fr;
+  }
+
+  .auth .L {
+    display: none;
+  }
+
+  .grid,
+  .menu {
+    grid-template-columns: 1fr;
+  }
+
+  .top nav,
+  .srch {
+    display: none;
+  }
+
+  .ban .em {
+    display: none;
+  }
+
+  .splash h1 {
+    font-size: 46px;
+  }
+
+  .sum {
+    position: static;
+  }
+
+  .ppl {
+    grid-template-columns: 1fr 1fr;
+  }
+
+}

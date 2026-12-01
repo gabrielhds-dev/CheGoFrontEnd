@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Minha Conta - CheGô</title>
+
+    <link rel="stylesheet" href="../css/minha-conta.css">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <a href="home.html" class="logo">CheGô!</a>
+        <a href="home.html" class="link-voltar">Voltar para o início</a>
+    </header>
+
+    <main class="container">
+
+        <section class="card-conta">
+
+            <div class="avatar" id="conta-avatar">?</div>
+
+            <h1>Minha Conta</h1>
+            <p class="subtitulo">Gerencie seus dados pessoais</p>
+
+            <div id="visualizacao-conta">
+
+                <div class="campo">
+                    <label>Nome</label>
+                    <p id="conta-nome"></p>
+                </div>
+
+                <div class="campo">
+                    <label>E-mail</label>
+                    <p id="conta-email"></p>
+                </div>
+
+                <div class="campo">
+                    <label>Endereço</label>
+                    <p id="conta-endereco"></p>
+                </div>
+
+                <div class="botoes">
+                    <button type="button" id="btn-editar" class="botao botao-principal">
+                        Editar dados
+                    </button>
+
+                    <button type="button" id="btn-sair" class="botao botao-secundario">
+                        Sair da conta
+                    </button>
+
+                    <button type="button" id="btn-excluir" class="botao botao-perigo">
+                        Excluir conta
+                    </button>
+                </div>
+
+            </div>
+
+            <div id="formulario-edicao" class="oculto">
+
+                <form id="form-editar-conta">
+
+                    <div class="campo">
+                        <label for="editar-nome">Nome</label>
+                        <input type="text" id="editar-nome" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="editar-email">E-mail</label>
+                        <input type="email" id="editar-email" disabled>
+                    </div>
+
+                    <div class="campo">
+                        <label for="editar-endereco">Endereço</label>
+                        <input type="text" id="editar-endereco" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="editar-senha">Nova senha</label>
+                        <input
+                            type="password"
+                            id="editar-senha"
+                            placeholder="Deixe vazio para manter a senha atual"
+                            minlength="6"
+                        >
+                    </div>
+
+                    <div class="botoes">
+                        <button type="submit" id="btn-salvar" class="botao botao-principal">
+                            Salvar alterações
+                        </button>
+
+                        <button type="button" id="btn-cancelar" class="botao botao-secundario">
+                            Cancelar
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+            <p id="mensagem-conta"></p>
+
+        </section>
+
+    </main>
+
+    <script src="../js/minha-conta.js"></script>
+
+</body>
+</html>

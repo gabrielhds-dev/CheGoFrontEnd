@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quati Banana Adventure</title>
+
+    <link rel="stylesheet" href="../css/egg.css">
+</head>
+
+<body>
+
+    <main class="game-container">
+
+        <header class="game-header">
+
+            <div>
+                <span class="game-label">CHEGÔ! APRESENTA</span>
+                <h1>🍌 Quati Banana Adventure</h1>
+            </div>
+
+            <div class="score">
+                🍌 <span id="banana-count">0</span>/10
+
+                <span style="margin-left: 15px;">
+                    ❤️ <span id="lives-count">3</span>
+                </span>
+            </div>
+
+        </header>
+
+        <section class="game-area">
+
+            <canvas id="gameCanvas" width="960" height="540"></canvas>
+
+            <div class="game-message" id="game-message">
+
+                <div class="message-content">
+
+                    <span class="big-icon">🦝</span>
+
+                    <h2 id="message-title">
+                        A aventura começou!
+                    </h2>
+
+                    <p id="message-text">
+                        Ajude o quati a encontrar suas 10 bananas!
+                        Cuidado com os cachorros!
+                    </p>
+
+                    <button id="start-button">
+                        JOGAR!
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="game-footer">
+
+            <div class="instructions">
+                <span>⬅️ ➡️ Mover</span>
+                <span>ESPAÇO Pular</span>
+            </div>
+
+            <button id="restart-button">
+                ↻ Reiniciar
+            </button>
+
+        </footer>
+
+        <div class="mobile-controls">
+
+            <button id="left-button">◀</button>
+
+            <button id="jump-button">⬆ PULAR</button>
+
+            <button id="right-button">▶</button>
+
+        </div>
+
+    </main>
+
+    <script src="../js/egg.js"></script>
+
+</body>
+
+</html>

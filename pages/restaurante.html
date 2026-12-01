@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>CheGo! - Restaurante</title>
+
+    <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+    <link rel="manifest" href="../assets/icons/site.webmanifest">
+
+    <meta name="theme-color" content="#1f5a47">
+
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/restaurante.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+</head>
+
+<body>
+
+    <!-- Barra superior -->
+
+    <header class="top">
+
+        <a class="logo" href="home.html">CheGo<i>!</i></a>
+
+        <div class="addr">
+            <b>ENTREGAR EM</b>
+            Av. Paulista, 1000 · SP
+        </div>
+
+        <span class="srch">🔍 Buscar pratos, restaurantes...</span>
+
+        <span class="sp"></span>
+
+        <nav>
+            <a class="on" href="home.html">Início</a>
+            <a href="home.html">Explorar</a>
+            <a href="acompanhar.html">Pedidos</a>
+            <a href="login.html">Perfil</a>
+        </nav>
+
+        <a class="bag" href="checkout.html">🛍️<i>3</i></a>
+
+        <span class="av" id="avatar-usuario">?</span>
+
+    </header>
+
+
+    <main class="wrap">
+
+        <!-- Cabeçalho dinâmico do restaurante -->
+
+        <section class="rh">
+
+            <div id="imagem-restaurante" style="font-size:60px">
+                🍽️
+            </div>
+
+            <div>
+
+                <h1 id="nome-restaurante">Carregando restaurante...</h1>
+
+                <p>
+                    <span class="star" style="color:#ffb066">★</span>
+                    Cardápio disponível
+                </p>
+
+                <p>🛵 Confira os produtos disponíveis</p>
+
+            </div>
+
+            <div class="em">🍔</div>
+
+        </section>
+
+
+        <!-- Cupom do restaurante -->
+
+        <div class="off">
+
+            🎟️
+
+            <span>
+                R$ 15 OFF no seu primeiro pedido · cupom CHEGO15
+            </span>
+
+        </div>
+
+
+        <!-- Título do cardápio -->
+
+        <div class="sec">
+
+            <h2>Cardápio</h2>
+
+        </div>
+
+
+        <!-- Produtos carregados pela API -->
+
+        <div class="grid menu" id="lista-produtos">
+
+            <p id="mensagem-produtos">
+                Carregando produtos...
+            </p>
+
+        </div>
+
+
+        <!-- Barra da sacola -->
+
+        <a class="sacola" href="checkout.html">
+
+            <span>
+                🛍️ 0 itens selecionados · <b>R$ 0,00</b>
+            </span>
+
+            <span class="btn">Ver sacola</span>
+
+        </a>
+
+    </main>
+
+
+    <!-- JavaScript dos produtos -->
+
+    <script src="../js/produtos.js"></script>
+
+</body>
+
+</html>

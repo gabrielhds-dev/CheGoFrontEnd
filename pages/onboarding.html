@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>CheGo! - Boas-vindas</title>
+    <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+    <link rel="manifest" href="../assets/icons/site.webmanifest">
+    <meta name="theme-color" content="#1f5a47">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+  </head>
+  <body>
+    <!-- Tela: Onboarding -->
+    <!-- Slides do onboarding (trocados com radio + :has, sem JS) -->
+    <main class="ob">
+      <div class="card">
+        <input class="rd" type="radio" name="s" id="s1" checked>
+        <input class="rd" type="radio" name="s" id="s2">
+        <input class="rd" type="radio" name="s" id="s3">
+        <div class="slide s1">
+          <div class="mas">🦝</div>
+          <h2>Seus restaurantes prediletos entregues num pulo.</h2>
+          <ul>
+            <li>Acompanhamento do pedido em tempo real</li>
+            <li>Sem taxas ocultas no checkout</li>
+            <li>Cupons e cashback via Pix e cartões</li>
+          </ul>
+        </div>
+        <div class="slide s2">
+          <div class="mas">👥</div>
+          <h2>Divida a conta com até 6 pessoas.</h2>
+          <ul>
+            <li>Cada um paga só a sua parte</li>
+            <li>Pix, crédito ou débito para cada pessoa</li>
+            <li>Sem fazer conta no fim da noite</li>
+          </ul>
+        </div>
+        <div class="slide s3">
+          <div class="mas">🎟️</div>
+          <h2>Cupons e frete sempre à vista.</h2>
+          <ul>
+            <li>Cupom CHEGO15 no primeiro pedido</li>
+            <li>Taxa de entrega mostrada antes de pagar</li>
+            <li>Frete grátis em restaurantes selecionados</li>
+          </ul>
+        </div>
+        <div class="dots">
+          <label class="d1" for="s1"></label>
+          <label class="d2" for="s2"></label>
+          <label class="d3" for="s3"></label>
+        </div>
+        <div class="slide s1"><label class="btn" for="s2">Próximo</label></div>
+        <div class="slide s2"><label class="btn" for="s3">Próximo</label></div>
+        <div class="slide s3"><a class="btn" href="login.html">Começar agora</a></div>
+        <p class="mut" style="margin-top:16px">
+          Já possui uma conta?
+          <a class="or" href="login.html"><b>Entrar</b></a>
+        </p>
+      </div>
+    </main>
+  </body>
+</html>
