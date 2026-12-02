@@ -278,3 +278,125 @@ body:has(#f4:checked) .r:not(.jap) {
 .ph.sm img.mul {
   padding: 4px;
 }
+
+/* === BUSCADOR === */
+
+.busca-container {
+    position: relative;
+    flex: 1;
+    max-width: 380px;
+}
+
+.srch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    background: var(--bg);
+    border-radius: 99px;
+    padding: 0 18px;
+    color: var(--mut);
+    font-size: 14px;
+}
+
+.srch input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 11px 0;
+    margin: 0;
+    font: inherit;
+    color: var(--ink);
+}
+
+.srch input:focus {
+    outline: none;
+}
+
+/* Caixa de resultados */
+
+.resultados-busca {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    width: 100%;
+    min-width: 320px;
+    max-height: 420px;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid var(--bd);
+    border-radius: 16px;
+    box-shadow: 0 8px 25px #0002;
+    z-index: 20;
+}
+
+.resultado-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.resultado-item:hover {
+    background: var(--bg);
+}
+
+.resultado-imagem {
+    width: 55px;
+    height: 55px;
+    border-radius: 12px;
+    object-fit: cover;
+    background: var(--bg);
+    flex-shrink: 0;
+}
+
+.resultado-info {
+    min-width: 0;
+}
+
+.resultado-info b {
+    display: block;
+    font-size: 14px;
+}
+
+.resultado-info small {
+    color: var(--mut);
+    font-size: 12px;
+}
+
+.resultado-tipo {
+    font-size: 10px;
+    color: var(--or);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.mensagem-busca {
+    padding: 18px;
+    text-align: center;
+    color: var(--mut);
+    font-size: 13px;
+}
+
+@media (max-width: 860px) {
+
+    .busca-container {
+        display: block;
+        max-width: none;
+        width: 100%;
+        order: 3;
+    }
+
+    .top {
+        flex-wrap: wrap;
+    }
+
+    .resultados-busca {
+        min-width: 0;
+    }
+
+}
