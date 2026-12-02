@@ -86,3 +86,27 @@ async function carregarRestaurantes() {
 
 // Executa a função quando a página carregar
 carregarRestaurantes();
+
+// Atualiza o contador da sacola
+function atualizarContadorSacola() {
+
+    const carrinho = JSON.parse(
+        sessionStorage.getItem("carrinho")
+    ) || [];
+
+    const quantidade = carrinho.reduce(
+        (total, produto) =>
+            total + Number(produto.quantidade || 0),
+        0
+    );
+
+    const contador = document.getElementById("contador-sacola");
+
+    if (contador) {
+        contador.textContent = quantidade;
+    }
+
+}
+
+// Executa ao abrir a Home
+atualizarContadorSacola();

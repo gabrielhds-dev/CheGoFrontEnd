@@ -199,6 +199,7 @@ async function carregarProdutos() {
             preco.textContent = formatarPreco(produto.preco);
 
             informacoes.appendChild(nome);
+            informacoes.appendChild(document.createTextNode(" "));
             informacoes.appendChild(preco);
 
             const botaoAdicionar = document.createElement("button");
