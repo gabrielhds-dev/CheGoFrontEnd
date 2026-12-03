@@ -1,4 +1,3 @@
-
 const API_URL = "https://chegoapi.onrender.com";
 
 // ELEMENTOS
@@ -33,6 +32,7 @@ let pedidoSelecionado = null;
 let itensEdicao = [];
 let produtos = [];
 let restauranteIdSelecionado = null;
+
 
 // FORMATAÇÃO
 function formatarMoeda(valor) {
@@ -86,24 +86,71 @@ function descricaoStatus(status) {
     return mapa[chave] || "Consulte o status atual do seu pedido.";
 }
 
+
 // IDENTIFICAR RESTAURANTE DE UM PRODUTO
 function obterRestauranteId(produto) {
-    return produto.restaurante?.id
-        ?? produto.restauranteId
-        ?? produto.restaurante;
+    const restaurante = produto?.restaurante;
+
+    return restaurante?.id
+        ?? produto?.restauranteId
+        ?? (typeof restaurante === "number" || typeof restaurante === "string"
+            ? restaurante
+            : null);
 }
 
 function obterNomeRestaurante(produto) {
-    return produto.restaurante?.nome
-        ?? produto.nomeRestaurante
-        ?? "Restaurante";
+    const nome = produto?.restaurante?.nome
+        ?? produto?.restaurante?.nomeRestaurante
+        ?? produto?.restaurante?.nomeFantasia
+        ?? produto?.nomeRestaurante
+        ?? produto?.restauranteNome;
+
+    // Não considera o texto genérico "Restaurante" como nome válido.
+    if (typeof nome === "string" && nome.trim() &&
+        nome.trim().toLowerCase() !== "restaurante") {
+        return nome.trim();
+    }
+
+    return null;
 }
+
+
+// BUSCAR NOME DO RESTAURANTE PELA API
+async function buscarNomeRestaurante(restauranteId) {
+
+    if (restauranteId == null || restauranteId === "") {
+        return "Restaurante não identificado";
+    }
+
+    const resposta = await fetch(
+        `${API_URL}/restaurantes/${restauranteId}`
+    );
+
+    if (!resposta.ok) {
+        throw new Error("Não foi possível buscar os dados do restaurante.");
+    }
+
+    const restaurante = await resposta.json();
+
+    const nome = restaurante?.nome
+        ?? restaurante?.nomeRestaurante
+        ?? restaurante?.nomeFantasia
+        ?? restaurante?.razaoSocial;
+
+    return typeof nome === "string" && nome.trim()
+        ? nome.trim()
+        : "Restaurante não identificado";
+}
+
 
 // INICIALIZAÇÃO
 if (!cliente || !cliente.id) {
+
     alert("Você precisa estar logado para visualizar seus pedidos.");
     window.location.href = "login.html";
+
 } else {
+
     if (enderecoCliente) {
         enderecoCliente.textContent =
             cliente.endereco || "Endereço não cadastrado";
@@ -117,9 +164,12 @@ if (!cliente || !cliente.id) {
     carregarPedidos();
 }
 
+
 // CARREGAR PEDIDOS
 async function carregarPedidos() {
+
     try {
+
         mensagemPedidos.style.display = "block";
         mensagemPedidos.textContent = "Carregando seus pedidos...";
 
@@ -142,6 +192,7 @@ async function carregarPedidos() {
         renderizarPedidos();
 
     } catch (erro) {
+
         console.error(erro);
 
         mensagemPedidos.style.display = "block";
@@ -150,8 +201,10 @@ async function carregarPedidos() {
     }
 }
 
+
 // CARREGAR CATÁLOGO DE PRODUTOS
 async function carregarProdutos() {
+
     const resposta = await fetch(`${API_URL}/produtos`);
 
     if (!resposta.ok) {
@@ -161,15 +214,19 @@ async function carregarProdutos() {
     produtos = await resposta.json();
 }
 
+
 // ENCONTRAR PRODUTO PELO ID
 function encontrarProduto(produtoId) {
+
     return produtos.find(produto =>
         Number(produto.id) === Number(produtoId)
     );
 }
 
+
 // DESCOBRIR RESTAURANTE PELOS ITENS DO PEDIDO
 function identificarRestaurantePedido(pedido) {
+
     if (!pedido.itens || pedido.itens.length === 0) {
         return null;
     }
@@ -185,21 +242,26 @@ function identificarRestaurantePedido(pedido) {
     return obterRestauranteId(primeiroProduto);
 }
 
+
 // RENDERIZAR LISTA DE PEDIDOS
 function renderizarPedidos() {
+
     listaPedidos.innerHTML = "";
     listaPedidos.style.display = "grid";
 
     if (pedidos.length === 0) {
+
         mensagemPedidos.style.display = "block";
         mensagemPedidos.textContent =
             "Você ainda não realizou nenhum pedido.";
+
         return;
     }
 
     mensagemPedidos.style.display = "none";
 
     pedidos.forEach(pedido => {
+
         const card = document.createElement("article");
         card.className = "pedido-item";
 
@@ -246,8 +308,10 @@ function renderizarPedidos() {
     });
 }
 
+
 // ABRIR DETALHES
 async function abrirDetalhesPedido(pedido) {
+
     pedidoSelecionado = pedido;
 
     listaPedidos.style.display = "none";
@@ -286,7 +350,10 @@ async function abrirDetalhesPedido(pedido) {
 
     document.getElementById("entrega-status").textContent = status;
 
+
+    // IDENTIFICAR O RESTAURANTE
     try {
+
         await carregarProdutos();
 
         restauranteIdSelecionado =
@@ -296,17 +363,30 @@ async function abrirDetalhesPedido(pedido) {
             ? encontrarProduto(pedido.itens[0].produtoId)
             : null;
 
-        document.getElementById("detalhe-restaurante").textContent =
-            primeiroProduto
-                ? obterNomeRestaurante(primeiroProduto)
-                : "Restaurante não identificado";
+        const nomeNoProduto = primeiroProduto
+            ? obterNomeRestaurante(primeiroProduto)
+            : null;
+
+        if (nomeNoProduto) {
+
+            document.getElementById("detalhe-restaurante").textContent =
+                nomeNoProduto;
+
+        } else {
+
+            document.getElementById("detalhe-restaurante").textContent =
+                await buscarNomeRestaurante(restauranteIdSelecionado);
+
+        }
 
     } catch (erro) {
+
         console.error(erro);
 
         document.getElementById("detalhe-restaurante").textContent =
             "Não foi possível identificar";
     }
+
 
     renderizarProdutosDetalhes(pedido);
 
@@ -316,18 +396,22 @@ async function abrirDetalhesPedido(pedido) {
     });
 }
 
+
 // MOSTRAR ITENS DO PEDIDO
 function renderizarProdutosDetalhes(pedido) {
+
     const lista = document.getElementById("detalhe-produtos");
 
     lista.innerHTML = "";
 
     if (!pedido.itens || pedido.itens.length === 0) {
+
         lista.textContent = "Este pedido não possui itens registrados.";
         return;
     }
 
     pedido.itens.forEach(item => {
+
         const linha = document.createElement("div");
         linha.className = "produto-pedido";
 
@@ -346,20 +430,25 @@ function renderizarProdutosDetalhes(pedido) {
     });
 }
 
+
 // ABRIR EDITOR
 btnEditarPedido?.addEventListener("click", async () => {
+
     if (!pedidoSelecionado) return;
 
     const status = (pedidoSelecionado.status || "").toUpperCase();
 
     if (status === "ENTREGUE" || status === "CANCELADO") {
+
         mensagemEdicao.textContent =
             "Pedidos entregues ou cancelados não podem ser editados.";
+
         editorPedido.hidden = false;
         return;
     }
 
     try {
+
         mensagemEdicao.textContent = "Carregando produtos...";
 
         await carregarProdutos();
@@ -368,16 +457,19 @@ btnEditarPedido?.addEventListener("click", async () => {
             identificarRestaurantePedido(pedidoSelecionado);
 
         if (!restauranteIdSelecionado) {
+
             throw new Error(
                 "Não foi possível identificar o restaurante deste pedido."
             );
         }
 
         itensEdicao = pedidoSelecionado.itens.map(item => ({
+
             produtoId: item.produtoId,
             nomeProduto: item.nomeProduto,
             quantidade: item.quantidade,
             precoUnitario: Number(item.precoUnitario)
+
         }));
 
         carregarProdutosParaAdicionar();
@@ -393,13 +485,16 @@ btnEditarPedido?.addEventListener("click", async () => {
         });
 
     } catch (erro) {
+
         console.error(erro);
         mensagemEdicao.textContent = erro.message;
     }
 });
 
+
 // PRODUTOS DISPONÍVEIS DO MESMO RESTAURANTE
 function carregarProdutosParaAdicionar() {
+
     produtoAdicionar.innerHTML =
         '<option value="">Selecione um produto</option>';
 
@@ -409,6 +504,7 @@ function carregarProdutosParaAdicionar() {
     );
 
     produtosDoRestaurante.forEach(produto => {
+
         const option = document.createElement("option");
 
         option.value = produto.id;
@@ -419,16 +515,20 @@ function carregarProdutosParaAdicionar() {
     });
 }
 
+
 // RENDERIZAR EDITOR
 function renderizarEdicao() {
+
     listaEdicaoPedido.innerHTML = "";
 
     if (itensEdicao.length === 0) {
+
         listaEdicaoPedido.textContent =
             "Adicione pelo menos um produto ao pedido.";
     }
 
     itensEdicao.forEach((item, indice) => {
+
         const linha = document.createElement("div");
         linha.className = "produto-pedido";
 
@@ -443,6 +543,7 @@ function renderizarEdicao() {
         diminuir.textContent = "−";
 
         diminuir.addEventListener("click", () => {
+
             item.quantidade--;
 
             if (item.quantidade <= 0) {
@@ -460,6 +561,7 @@ function renderizarEdicao() {
         aumentar.textContent = "+";
 
         aumentar.addEventListener("click", () => {
+
             item.quantidade++;
             renderizarEdicao();
         });
@@ -469,6 +571,7 @@ function renderizarEdicao() {
         remover.textContent = "Remover";
 
         remover.addEventListener("click", () => {
+
             itensEdicao.splice(indice, 1);
             renderizarEdicao();
         });
@@ -483,19 +586,26 @@ function renderizarEdicao() {
         formatarMoeda(calcularNovoTotal());
 }
 
+
 // CALCULAR NOVO TOTAL
 function calcularNovoTotal() {
+
     return itensEdicao.reduce((total, item) => {
+
         return total +
             Number(item.precoUnitario) * Number(item.quantidade);
+
     }, 0);
 }
 
+
 // ADICIONAR PRODUTO
 btnAdicionarProduto?.addEventListener("click", () => {
+
     const produtoId = produtoAdicionar.value;
 
     if (!produtoId) {
+
         mensagemEdicao.textContent = "Selecione um produto.";
         return;
     }
@@ -509,13 +619,18 @@ btnAdicionarProduto?.addEventListener("click", () => {
     );
 
     if (existente) {
+
         existente.quantidade++;
+
     } else {
+
         itensEdicao.push({
+
             produtoId: produto.id,
             nomeProduto: produto.nome,
             quantidade: 1,
             precoUnitario: Number(produto.preco)
+
         });
     }
 
@@ -525,19 +640,25 @@ btnAdicionarProduto?.addEventListener("click", () => {
     renderizarEdicao();
 });
 
+
 // SALVAR EDIÇÃO
 btnSalvarEdicao?.addEventListener("click", async () => {
+
     if (!pedidoSelecionado) return;
 
     if (itensEdicao.length === 0) {
+
         mensagemEdicao.textContent =
             "O pedido precisa ter pelo menos um produto.";
+
         return;
     }
 
     if (itensEdicao.some(item => item.quantidade <= 0)) {
+
         mensagemEdicao.textContent =
             "Todas as quantidades devem ser maiores que zero.";
+
         return;
     }
 
@@ -549,11 +670,16 @@ btnSalvarEdicao?.addEventListener("click", async () => {
     mensagemEdicao.textContent = "Salvando alterações...";
 
     try {
+
         const dadosAtualizados = {
+
             clienteId: cliente.id,
+
             itens: itensEdicao.map(item => ({
+
                 produtoId: item.produtoId,
                 quantidade: item.quantidade
+
             }))
         };
 
@@ -569,7 +695,9 @@ btnSalvarEdicao?.addEventListener("click", async () => {
         );
 
         if (!resposta.ok) {
+
             const erro = await resposta.text();
+
             throw new Error(erro || "Não foi possível atualizar o pedido.");
         }
 
@@ -582,6 +710,7 @@ btnSalvarEdicao?.addEventListener("click", async () => {
         );
 
         if (!pedidoAtualizado) {
+
             throw new Error("Não foi possível recarregar o pedido atualizado.");
         }
 
@@ -590,27 +719,34 @@ btnSalvarEdicao?.addEventListener("click", async () => {
         alert("Pedido atualizado com sucesso!");
 
     } catch (erro) {
+
         console.error(erro);
         mensagemEdicao.textContent = erro.message;
 
     } finally {
+
         btnSalvarEdicao.disabled = false;
     }
 });
 
+
 // CANCELAR EDIÇÃO
 btnCancelarEdicao?.addEventListener("click", () => {
+
     editorPedido.hidden = true;
     mensagemEdicao.textContent = "";
 });
 
+
 // EXCLUIR PEDIDO
 async function excluirPedido(pedido) {
+
     if (!confirm(`Deseja realmente excluir o pedido #${pedido.id}?`)) {
         return;
     }
 
     try {
+
         const resposta = await fetch(
             `${API_URL}/pedidos/${pedido.id}`,
             {
@@ -619,6 +755,7 @@ async function excluirPedido(pedido) {
         );
 
         if (!resposta.ok) {
+
             throw new Error("Não foi possível excluir o pedido.");
         }
 
@@ -630,19 +767,23 @@ async function excluirPedido(pedido) {
         await carregarPedidos();
 
     } catch (erro) {
+
         console.error(erro);
         alert(erro.message);
     }
 }
 
 btnExcluirPedido?.addEventListener("click", () => {
+
     if (pedidoSelecionado) {
         excluirPedido(pedidoSelecionado);
     }
 });
 
+
 // VOLTAR À LISTA
 btnVoltarPedidos?.addEventListener("click", () => {
+
     detalhesPedido.hidden = true;
 
     if (editorPedido) {
